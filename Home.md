@@ -23,6 +23,7 @@ flowchart LR
 | Chambers Atelier | `/adventure/` | Pure light Chambers Ivory & Forest (`5.6 KB` JS) | [Chambers Atelier](Chambers-Atelier) |
 | Desktop AI & Sync | `/connect`, `/connections`, `/proposals/` | 8 desktop apps, `legallas://` Resources, SEP-1036 | [Desktop AI and MCP Sync](Desktop-AI-MCP-Sync) |
 | Guardrails & CI | `.github/workflows/`, `web/scripts/` | Strict CSP, `< 60 KB` JS, Copilot 10-tool cap | [Guardrails and CI](Guardrails-and-CI) |
+| Next Up Roadmap | Priority queue (`P1` -> `P2` -> `P3`) | 24 open issues ordered on Project `#6` | [Next Up Roadmap](Next-Up-Roadmap) |
 
 ## Governance & Tracking
 
@@ -30,7 +31,7 @@ flowchart LR
 |---|---|---|
 | Project Board | Active roadmap (`Backlog`, `Ready`, `In progress`, `Done`) | [Project #6 · Legallas](https://github.com/orgs/Colorado-Startups/projects/6) |
 | Issue Tracker | Completed bug fixes (`#186`-`#189`, `#196`-`#199`) & open follow-ups (`#200`-`#202`) | [Legallas Issues](https://github.com/Colorado-Startups/legallas/issues) |
-| Latest Merge | Pure light Chambers Atelier (`#194` `313d041`) & 8-App Hub (`#195` `4a2cea9`) | [Pull Requests](https://github.com/Colorado-Startups/legallas/pulls) |
+| Latest Merge | Docs & Wiki sync (`#203` `957fb37`), Atelier (`#194` `313d041`), 8-App Hub (`#195` `4a2cea9`) | [Pull Requests](https://github.com/Colorado-Startups/legallas/pulls) |
 
 ---
 Notice: Legallas is an AI agent for legal work, not a lawyer or law firm. Using it creates no attorney-client relationship. AI can be wrong. Have your own lawyer review before signing, filing, or relying on outputs.
