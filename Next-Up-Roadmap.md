@@ -1,41 +1,31 @@
 # Next Up Roadmap
 
-> Priority-ordered execution queue for future sessions ([Project #6 Board](https://github.com/orgs/Colorado-Startups/projects/6) | [Open Issues](https://github.com/Colorado-Startups/legallas/issues)).
+> Priority-ordered execution queue on [Project #6 Board](https://github.com/orgs/Colorado-Startups/projects/6) ([Open Issues](https://github.com/Colorado-Startups/legallas/issues)).
 
 ```mermaid
 flowchart LR
-  Done["Completed Waves 1-4 (#183-#189, #191-#199, #203)"] --> P1["P1 Do First - #11, #167, #175, #164, #179, #171"]
-  P1 --> P2["P2 Do Next - #182, #201, #200, #181, #180, #168, #166, #172, #170, #162, #173, #156"]
-  P2 --> P3["P3 Polish & Backlog - #202, #174, #169, #165, #163, #35"]
-  P3 --> Owner["Owner Decisions - legallas-pro#341 (REVIEW.md #8)"]
+  Done["Merged (#203, #204, #205)<br/>#164, #171, #175, #179, #201, #202"] --> Rev["In Review<br/>#206 (+#209) · #207 · #208 (#11)"]
+  Rev --> Ready["Ready (TypeScript & Hardening)<br/>C1 Scripts · C3 Swift Damages/OCR -> TS · #167 · #182"]
+  Ready --> Back["Backlog<br/>C4 Retire 180-file Swift Tree · Docs & Room Polish"]
 ```
 
-## Active Execution Queue (`P1` -> `P2` -> `P3`)
+## Active Execution Queue (`In review` -> `Ready` -> `Backlog`)
 
-| Order | Issue | Priority | Board Status | Focus |
-|---|---|---|---|---|
-| 1 | `#11` | `P1` | `Ready` | Person guard eval, Copilot base instructions, two verbs |
-| 2 | `#167` | `P1` | `Ready` | Access MFA steps in README lockout fix |
-| 3 | `#175` | `P1` | `Ready` | `case-text-scan.ts` empty-pattern crash fix |
-| 4 | `#164` | `P1` | `Ready` | Release tag schemes (`web-v*` / `apple-v*` SBOM parity) |
-| 5 | `#179` | `P1` | `Ready` | Per-room rate-limit IDs in shared accounts |
-| 6 | `#171` | `P1` | `Ready` | Per-room backup Workflow names in shared accounts |
-| 7 | `#182` | `P2` | `Ready` | Harden HSTS header check beyond zone toggle |
-| 8 | `#201` | `P2` | `Ready` | `proposals.ts` batch note reload & `changesets.ts` check order |
-| 9 | `#200` | `P2` | `Ready` | Remove unused `three` dep & regen lockfile in CI |
-| 10-18 | `#181`, `#180`, `#168`, `#166`, `#172`, `#170`, `#162`, `#173`, `#156` | `P2` | `Backlog` | Room sign-in, docs parity, `fixture-room.yml`, `replica-eval` |
-| 19-24 | `#202`, `#174`, `#169`, `#165`, `#163`, `#35` | `P3` | `Backlog` | Test/SVG polish, `quality-speed/` README, Process maps |
-
-## Completed Milestones & Closed Bug Fixes (Waves 1-4)
-
-| Item | Scope | Outcome |
+| Item | Board Status | Focus |
 |---|---|---|
-| `#184` (`53e3aff`), `#187` | Startup Profile `0033`, Clause Decisions, `/api/profile` | Merged & closed |
-| `#185` (`337f00a`), `#186` | Fundraising Room Hub `/rooms/` & Guest Q&A | Merged & closed |
-| `#183` (`0fed2fc`), `#197` | Litigation Wizard, Dual `GuestScope`, Counsel AI | Merged & closed |
-| `#191` (`a889afc`), `#196` | Chambers Atelier model, 10-card Clause Deck, Audit Sims | Merged & closed |
-| `#192` (`96f1a03`), `#188`, `#198` | All 76 templates, `snake_case`/YAML map filler, `/setup/` packet | Merged & closed |
-| `#193` (`28e02c8`) | `0034_mcp_changesets`, `legallas://`, SEP-1036, `/proposals/` | Merged |
-| `#195` (`4a2cea9`), `#189` | 8-App Desktop AI Hub, `/connections`, Antigravity & Zed fix | Merged & closed |
-| `#194` (`313d041`), `#199`, `#145` | Pure light Chambers Atelier (`/adventure/`), Night Citadel & 3D retired | Merged & closed |
-| `#203` (`957fb37`) | `README.md` & `docs/design/rooms-and-grants.md` Visual/Wiki sync | Merged |
+| `L1`: `PR #206` + Bug `#209` | `In review` | 3-Adventure workspace cards (`/`) + Pure Light 3D Chambers diorama (`atelier-3d.ts` + `#209` fix `0da1858b`) |
+| `L5`: `PR #207` | `In review` | Unified 13-surface MCP packager (`46` artifacts), `server.json` (`org.coloradostartups/legallas`), lifted AI rules, 12-client hub |
+| `L4`: `PR #208` + Issue `#11` | `In review` | Person guard live `people-eval` gate results, Copilot base instructions, two verbs |
+| `C1` (Board `#6` Card) | `Ready` | Consolidate `.github/scripts/`, `web/integrations/`, `tools/` Python/Shell/MJS into strict Node 24 TypeScript |
+| `C3` (Board `#6` Card) | `Ready` | Port Swift Litigation Damages & Settlement calculators + OCR pipeline from `Sources/` into `web/` TypeScript |
+| `#167`, `#182` | `Ready` | Access MFA lockout doc fix (`#167`) & HSTS response header check (`#182`) |
+| `C4` (Board `#6` Card) | `Backlog` | Retire legacy 180-file Swift tree (`Sources/`, `Tests/`, `LegallasApp/`) & macOS Swift CI jobs after `C3` parity |
+| `#181`, `#180`, `#168`, `#166`, `#172`, `#170`, `#162`, `#173`, `#156`, `#174`, `#169`, `#165`, `#163`, `#35` | `Backlog` | Room sign-in, docs parity, `fixture-room.yml`, `replica-eval`, `quality-speed/` README, Process maps |
+
+## Recently Completed Milestones
+
+| PR / Issues | Scope | Outcome |
+|---|---|---|
+| `#205` (`#171`, `#179`, `#175`, `#164`) | Per-room backup Workflow name (`#171`), rate-limit IDs (`#179`), empty-patterns scan exit 2 (`#175`), `web-v*`/`apple-v*` SBOM parity (`#164`) | Merged & closed |
+| `#204` (`#201`) | Proposals batch summary preservation & `approveChangeset` status-check order | Merged & closed |
+| `#202`, `#200`, `#203` | Polish (`#202`), unused `three` dep cleanup (`#200`), README/Wiki visual sync (`#203`) | Merged & closed |
