@@ -1,22 +1,19 @@
-# Guardrails and CI
+# Guardrails, Security & CI
 
 ```mermaid
 flowchart LR
-  Commit["Signed DCO Commit - (git commit -s)"] --> CI["GitHub Actions CI - check + test + build + dist-audit + secret-scan"]
-  CI --> Views["mcp-views.yml - (views.generated.ts parity)"]
-  CI --> Review["Independent pr-reviewer - (2-Pass Panel for Security PRs)"]
-  Views --> MQ["Merge Queue - (SQUASH / ALLGREEN: ci-ok + dco)"]
-  Review --> MQ
+  PR["claude/* PR"] --> CI["checks + DCO + screens + CodeQL + Devin Review"]
+  CI --> REV["Fresh pr-reviewer (Pinned SHA)"]
+  REV --> MQ["Merge Queue (ci-ok + main)"]
+  MQ --> MAIN["main -> Downstream product.lock Bump"]
 ```
 
-## Non-Negotiable Repository Guardrails
+## Required Security & Quality Gates
 
-| Guardrail | Check File | Threshold / Rule |
+| Control | Exact Rule | Reference |
 |---|---|---|
-| Strict CSP | `web/scripts/dist-csp.test.ts` | Zero inline `<script>`, `<style>`, `style=`, `on*=`, remote URLs |
-| Eager JS Budget | `web/scripts/bundle-budget.ts` | `< 60 KB` gzipped per built page |
-| Voice & UPL Boundaries | `web/scripts/copy-voice.test.ts` | Zero em dashes; A1 product notices preserved verbatim |
-| Neutral Marks & Counsel | `mark-wording.test.ts`, `dist-company.test.ts` | No rendered `Privileged*`; no `counsel room` outside `[data-case-only]` |
-| Token Discipline | `tokens-defined.test.ts`, `light-only.test.ts` | Pure light palette; zero retired tokens or hex literals |
-| Additive Migrations | `web/worker/migrations.test.ts` | SHA-256 pinned SQL (`0001`-`0034`); `GLOB`/`LIKE <= 50` bytes |
-| MacBook Air Rule | `CLAUDE.md` | Never run `npm install` or Playwright locally; run full suites in CI |
+| Zero Case Data | Never commit customer docs, party names, hostnames, or account IDs; use `Doe v. Harbor Labs` (`DOE`) fixture only | `AGENTS.md`, `web/scripts/case-text-scan.ts` |
+| `REQUIRE_MFA` Order | Enroll strong factor (`hwk`, `swk`, `otp`, biometrics; never `emailotp`) at `/AddMfaDevice` FIRST before enabling `REQUIRE_MFA="1"` | `web/README.md#L196`, `web/worker/mfa.ts#L40` |
+| Cloudflare WAF Split | Custom WAF rules work on Free plan; Managed & OWASP rulesets require Pro plan or above | `web/README.md#L291`, `docs/security/data-and-network.md` |
+| Quality & Speed | `17` process maps (`process/maps.json`), `npm run check`, `check-pages.ts`, `goal-check.ts` | `quality-speed/README.md` |
+| CI Merge Flow | DCO signed commits (`git commit -s`), fresh independent review at pinned head SHA, merge queue (`ci-ok`, `dco`) | `.github/workflows/ci.yml` |

@@ -1,26 +1,17 @@
-# Startup Formation
+# Startup Formation (`Form`)
 
 ```mermaid
 flowchart LR
-  Entity["4 Entity Paths - CO LLC / CO Corp / DE LLC / DE C-Corp"] --> Profile["Startup Profile (/api/profile) - 0033_startup_profile.sql"]
-  Profile --> Filler["Interactive Template Filler - 76 Templates (Upper + snake_case)"]
-  Filler --> Packet["Formation Packet (/setup/) - Batch Save (<= 25 items / Chunk)"]
-  Packet --> Vault["Data Room Markdown - 01-Founders / 02-Raise / 04-Investors"]
+  F["1. Founder Profile & Entity (/entity)"] --> C["2. Gap Checklist (/checklist)"]
+  C --> G["3. Stock & 83(b) Proposals (/proposals)"]
+  G --> S["4. Sealed Records & Timeline (/documents/)"]
 ```
 
-## 76 Non-README Template Inventory
+## Key Formation Mechanics
 
-| Tier | Path Pattern | Count | Notes |
-|---|---|---|---|
-| Founders | `founders/<slug>.md` | 38 | Includes CO/DE formation docs, vesting, 83(b) |
-| Fundraising | `raise/<slug>.md` | 17 | SAFEs, notes, priced round checklists & forms |
-| Investors | `investors/(angels\|fights\|funds\|groups)/<slug>.md` | 21 | YAML mapping `fields:` + lowercase `{{snake_case}}` |
-| Excluded | `investors/README.md`, `founders/sub/*`, `held-back/` | 0 | Rejected by allowlist + symlink/traversal checks |
-
-## Delaware Entity Slug Bridge & PII Guard
-
-| Profile Slug | Template Front-Matter Slug | Resolution |
+| Feature | Behavior | Verification / PR |
 |---|---|---|
-| `delaware-c-corporation` | `delaware-corporation` | Normalized via `canonicalEntityType` & `templateEntitySlug` |
-| SSN / TAX IDs | `holdsPrintedNumber` check | Rejected (`400`) on `/api/profile` and `/api/setup/packet` |
-| `83(b)` Election | `election83bDue` | Strict 30 calendar day clock from formation/transfer date |
+| 83(b) Election Deadline | Computes deadline strictly from grant/formation source without fallback drift; honors `26 CFR 301.7503-1(b)` weekends/holidays | PR `#221`, `#230`, `#232` |
+| Founder Optimistic Locking | Enforces `founderRevision` to prevent stale overwrites and conversion seal races | PR `#215`, `#230` |
+| OCR & Extraction | `EXTRACTOR_VERSION = 4` aligned post-C4 extraction pipeline | PR `#227` |
+| Templates & Binder | Guided agreements, board consents, and live `/checklist` gap tracking | `/template`, `/binder/` |

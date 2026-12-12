@@ -1,31 +1,40 @@
-# Next Up Roadmap
-
-> Priority-ordered execution queue on [Project #6 Board](https://github.com/orgs/Colorado-Startups/projects/6) ([Open Issues](https://github.com/Colorado-Startups/legallas/issues)).
+# Next-Up Roadmap (`c1d76fa`)
 
 ```mermaid
 flowchart LR
-  Done["Merged (#203, #204, #205)<br/>#164, #171, #175, #179, #201, #202"] --> Rev["In Review<br/>#206 (+#209) · #207 · #208 (#11)"]
-  Rev --> Ready["Ready (TypeScript & Hardening)<br/>C1 Scripts · C3 Swift Damages/OCR -> TS · #167 · #182"]
-  Ready --> Back["Backlog<br/>C4 Retire 180-file Swift Tree · Docs & Room Polish"]
+  C["Closed in #234: #166 #167 #168 #169 #180"] --> P1["P1: #11 Person Guard"]
+  P1 --> P2["P2: #182 #233 #181 #173 #172 #162 #156"]
+  P2 --> P3["P3: #174 #165 #163 #35"]
 ```
 
-## Active Execution Queue (`In review` -> `Ready` -> `Backlog`)
+## Recently Completed (`#220` - `#234`)
 
-| Item | Board Status | Focus |
+| Item | Outcome |
+|---|---|
+| `PR #234` (`c1d76fa`) | Closed `#166`, `#167`, `#168`, `#169`, `#180` (README WAF plan split, MFA setup order, exact loopback host docs, `quality-speed/README.md`) |
+| `PR #222 #224 #225` (`06fb21f`) | Merged actions group, `jose 6.2.19`, `@rive-app/canvas 2.57.1` |
+| `PR #232` (`529b219`) | Fixed 83(b) holiday extension + removed stale `C4` references |
+| `PR #220` (`9f94f18`) | Retired legacy Swift codebase (`0` Swift files; `95.8%` TypeScript) |
+
+## Priority Queue (Matches [Project Board #6](https://github.com/orgs/Colorado-Startups/projects/6))
+
+| Priority | Issue | Summary |
 |---|---|---|
-| `L1`: `PR #206` + Bug `#209` | `In review` | 3-Adventure workspace cards (`/`) + Pure Light 3D Chambers diorama (`atelier-3d.ts` + `#209` fix `0da1858b`) |
-| `L5`: `PR #207` | `In review` | Unified 13-surface MCP packager (`46` artifacts), `server.json` (`org.coloradostartups/legallas`), lifted AI rules, 12-client hub |
-| `L4`: `PR #208` + Issue `#11` | `In review` | Person guard live `people-eval` gate results, Copilot base instructions, two verbs |
-| `C1` (Board `#6` Card) | `Ready` | Consolidate `.github/scripts/`, `web/integrations/`, `tools/` Python/Shell/MJS into strict Node 24 TypeScript |
-| `C3` (Board `#6` Card) | `Ready` | Port Swift Litigation Damages & Settlement calculators + OCR pipeline from `Sources/` into `web/` TypeScript |
-| `#167`, `#182` | `Ready` | Access MFA lockout doc fix (`#167`) & HSTS response header check (`#182`) |
-| `C4` (Board `#6` Card) | `Backlog` | Retire legacy 180-file Swift tree (`Sources/`, `Tests/`, `LegallasApp/`) & macOS Swift CI jobs after `C3` parity |
-| `#181`, `#180`, `#168`, `#166`, `#172`, `#170`, `#162`, `#173`, `#156`, `#174`, `#169`, `#165`, `#163`, `#35` | `Backlog` | Room sign-in, docs parity, `fixture-room.yml`, `replica-eval`, `quality-speed/` README, Process maps |
+| `P1` | [#11](https://github.com/Colorado-Startups/legallas/issues/11) | Person guard: eval before release, Copilot base instructions, two more verbs (`PR #208` landed shard 1/3) |
+| `P2` | [#182](https://github.com/Colorado-Startups/legallas/issues/182) | Harden: HSTS check should verify the header the room actually sends |
+| `P2` | [#233](https://github.com/Colorado-Startups/legallas/issues/233) | Fix `web/scripts/page-css.test.ts` Vite CSS preload regex for Astro/Vite bump (unblocks `#223` minor upgrade) |
+| `P2` | [#181](https://github.com/Colorado-Startups/legallas/issues/181) | Room sign-in: document passkey, social OAuth, email code, authenticator methods via buyer Access |
+| `P2` | [#173](https://github.com/Colorado-Startups/legallas/issues/173) | `fixture-room.yml` gains `workflow_call` |
+| `P2` | [#172](https://github.com/Colorado-Startups/legallas/issues/172) | Docs: room's Cloudflare zone must sit in room's account |
+| `P2` | [#162](https://github.com/Colorado-Startups/legallas/issues/162) | First-install steps for D1, R2, KV, AI Search, Gateway, Access |
+| `P2` | [#156](https://github.com/Colorado-Startups/legallas/issues/156) | Provision `replica-eval` GitHub environment |
+| `P3` | [#174](https://github.com/Colorado-Startups/legallas/issues/174) | Docs: sign-in alerts on a zone that already has mail |
+| `P3` | [#165](https://github.com/Colorado-Startups/legallas/issues/165) | Seed fictional `Doe v. Harbor Labs` room into deployed instance |
+| `P3` | [#163](https://github.com/Colorado-Startups/legallas/issues/163) | Document room `product.lock` version pin and update flow |
+| `P3` | [#35](https://github.com/Colorado-Startups/legallas/issues/35) | Process page maps for actions, ci-overview, pull-requests |
 
-## Recently Completed Milestones
+## Cross-Repo Dependencies
 
-| PR / Issues | Scope | Outcome |
+| Repo | Tracking | Focus |
 |---|---|---|
-| `#205` (`#171`, `#179`, `#175`, `#164`) | Per-room backup Workflow name (`#171`), rate-limit IDs (`#179`), empty-patterns scan exit 2 (`#175`), `web-v*`/`apple-v*` SBOM parity (`#164`) | Merged & closed |
-| `#204` (`#201`) | Proposals batch summary preservation & `approveChangeset` status-check order | Merged & closed |
-| `#202`, `#200`, `#203` | Polish (`#202`), unused `three` dep cleanup (`#200`), README/Wiki visual sync (`#203`) | Merged & closed |
+| `Colorado-Startups/legallas-pro` | Board `#12`, Issues `#254 #255 #257 #267 #329 #330` | Tauri 2 installer, Store releases (Apple / Microsoft App Store), Linux OSS builds |

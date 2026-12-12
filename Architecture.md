@@ -1,39 +1,37 @@
-# Architecture
+# Architecture (`c1d76fa`)
 
 ```mermaid
 flowchart TB
-  Browser["Browser (Astro Pure Light UI + 3D Diorama) - < 60 KB Eager JS / Strict CSP"] --> Access["Cloudflare Access + Second Factor"]
-  AI["13-Surface AI Ecosystem (OAuth 2.1 / Bearer lgl_ / server.json)"] --> MCPHost["Connector Origin (mcp.<domain>/mcp)"]
-  Access --> Worker["Room Worker (web/worker/room.ts)"]
-  MCPHost --> MCPServer["MCP Server (web/mcp/server.ts)"]
-  Worker --> D1["Cloudflare D1 (0001-0034 Additive SQL)"]
-  Worker --> R2["Cloudflare R2 (Encrypted Room Blobs)"]
-  MCPServer --> D1
+  subgraph Edge["Cloudflare Edge"]
+    A["Cloudflare Access + Zero Trust"] --> R["Workers Router (worker/room.ts)"]
+  end
+  subgraph App["Room Runtime (TypeScript + Astro)"]
+    R --> UI["26 Astro Pages (web/src/pages/)"]
+    R --> MCP["Remote MCP Server (web/mcp/)"]
+    R --> EXT["Extraction / Chrono / Calculators (TS)"]
+  end
+  subgraph Data["Cloudflare Bindings"]
+    UI & MCP --> D1["D1 (SQLite)"]
+    UI & MCP --> R2["R2 (Documents / Bundles)"]
+    UI & MCP --> KV["KV (Loopback / Auth / Cache)"]
+    UI & MCP --> AIS["AI Search"]
+  end
 ```
 
-## Language Consolidation Direction (`C1` -> `C3` -> `C4`)
+## Repository Language & Consolidation (`C1` - `C4`)
 
-| Step | Target Scope | Migration Goal |
+| Area | Status | Notes |
 |---|---|---|
-| `C1` (`Ready`) | `.github/scripts/`, `web/integrations/`, `tools/`, `quality-speed/` | Consolidate Python, Shell, and `.mjs` scripts to strict Node 24 TypeScript (`tsc --noEmit`) |
-| `C3` (`Ready`) | `Sources/` Litigation Damages & Settlement calculators + OCR pipeline | Port Swift math & OCR extraction to strict TypeScript in `web/` with full unit test parity |
-| `C4` (`Backlog`) | Legacy 180-file Swift tree (`Sources/`, `Tests/`, `LegallasApp/`) | Retire Swift tree & 10x macOS Swift CI jobs once `C3` parity & external desktop app ship |
+| Legacy Swift / macOS app (`Sources/`, `LegallasApp/`) | Removed (`C4`, PR `#220`) | Replaced by cross-platform `legallas-pro` Tauri 2 installer + Worker room |
+| Python scripts -> Node 24 TypeScript | Converted (`C1`, PR `#216`) | Shared TS toolchain across `web/` and `scripts/` |
+| DCF & settlement calculators | Ported to TS (`C3`, PR `#214`) | Native Worker execution |
+| Language Composition | `95.8%` TypeScript, `2.5%` CSS, `1.1%` Astro | `0` `.swift` files in `git ls-files` |
 
-## Request Gates & Route Surface
+## Primary Page Routes (`web/src/pages/`)
 
-| Layer | File | Enforced Invariants |
-|---|---|---|
-| Auth & MFA Gate | `web/worker/room.ts` | Access JWT + `lacksSecondFactor` + `members` active check |
-| Same-Origin Write Gate | `web/worker/room.ts` | Rejects cross-origin `POST`/`PUT`/`DELETE` (`403`) |
-| Notice Gate | `web/worker/notice-gate.ts` | Requires A4/A11 product notice tick before AI / room mutations |
-| Guest Isolation | `web/worker/privilege.ts` | Separates Deal Rooms vs Matter Rooms via `GuestScope` |
-| Static Asset Security | `web/scripts/dist-csp.test.ts` | Bans inline `<script>`, `<style>`, `style=`, `on*=`, remote URLs |
-| Backup & Rate-Limit Parity | `web/scripts/config.ts` (`#205`) | Per-room configurable backup Workflow (`#171`) & rate-limit IDs (`#179`) |
-
-## Key Schema Evolution (Upgrades `0032` to `0034`)
-
-| Migration | Tables Added | Purpose |
-|---|---|---|
-| `0032_game_quests.sql` | Quest & Chambers tracking tables | Preserved for Atelier progression compatibility |
-| `0033_startup_profile.sql` | `startup_profiles`, `clause_decisions` | Unified 4-entity state synced with `company_settings` |
-| `0034_mcp_changesets.sql` | `mcp_changesets`, `mcp_changeset_events` | Immutable changeset staging & single-decision audit log |
+| Adventure / Area | Routes |
+|---|---|
+| Core Room & Welcome | `/`, `/welcome/`, `/welcome/away/`, `/welcome/denied/`, `/setup/`, `/adventure/` |
+| Entity & Formation | `/entity`, `/checklist`, `/template`, `/proposals`, `/doc`, `/documents/`, `/people/` |
+| Raise & Governance | `/rooms/`, `/binder/`, `/regulator/`, `/checks/`, `/activity` |
+| Dispute & Litigation | `/litigation/`, `/claims/`, `/complaint/`, `/chronology/`, `/hold/`, `/ask`, `/visual/` |
