@@ -1,1 +1,1 @@
-Baseline: `c1d76fa` | `95.8%` TypeScript (`0` Swift) | Board `#6`
+Legallas | [Mini-plans](https://github.com/orgs/Colorado-Startups/projects/6) | [Issues](https://github.com/Colorado-Startups/legallas/issues) | [[Next-Up-Roadmap]]
