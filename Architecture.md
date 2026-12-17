@@ -1,4 +1,4 @@
-# Architecture (`c1d76fa`)
+# Architecture
 
 ```mermaid
 flowchart TB
@@ -6,7 +6,7 @@ flowchart TB
     A["Cloudflare Access + Zero Trust"] --> R["Workers Router (worker/room.ts)"]
   end
   subgraph App["Room Runtime (TypeScript + Astro)"]
-    R --> UI["26 Astro Pages (web/src/pages/)"]
+    R --> UI["Astro Pages (web/src/pages/)"]
     R --> MCP["Remote MCP Server (web/mcp/)"]
     R --> EXT["Extraction / Chrono / Calculators (TS)"]
   end
@@ -22,10 +22,9 @@ flowchart TB
 
 | Area | Status | Notes |
 |---|---|---|
-| Legacy Swift / macOS app (`Sources/`, `LegallasApp/`) | Removed (`C4`, PR `#220`) | Replaced by cross-platform `legallas-pro` Tauri 2 installer + Worker room |
+| Legacy Swift / macOS app (`Sources/`, `LegallasApp/`) | Removed (`C4`, PR `#220`) | The room runs on a Worker. See the [Linux shell](https://github.com/Colorado-Startups/legallas/tree/main/desktop-linux). |
 | Python scripts -> Node 24 TypeScript | Converted (`C1`, PR `#216`) | Shared TS toolchain across `web/` and `scripts/` |
 | DCF & settlement calculators | Ported to TS (`C3`, PR `#214`) | Native Worker execution |
-| Language Composition | `95.8%` TypeScript, `2.5%` CSS, `1.1%` Astro | `0` `.swift` files in `git ls-files` |
 
 ## Primary Page Routes (`web/src/pages/`)
 
