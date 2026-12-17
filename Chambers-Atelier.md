@@ -16,4 +16,4 @@ flowchart LR
 | Pure Light 3D Aesthetic | Crisp tables, status pills, Mermaid/interactive charts, and Rive animations (`@rive-app/canvas 2.57.1`, PR `#225`) |
 | Minimal Prose | Tables, counts, and one-line captions replace walls of legalese |
 | Guided Gamification | Each adventure tracks clear `Done` vs `Remaining` readiness gates before sharing |
-| Companion Shell | Standalone desktop purchase/installer experience lives in `Colorado-Startups/legallas-pro` (Tauri 2) |
+| Companion Shell | Desktop installation and Store distribution are separate from the room workflows. |
