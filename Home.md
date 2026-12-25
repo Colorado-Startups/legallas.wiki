@@ -1,5 +1,7 @@
 # Legallas Wiki
 
+> **Brand Decision 147 ([`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0)):** Legallas is an AI-powered Hero Agent for legal work, not a lawyer or law firm. Using it creates no attorney-client relationship. AI can be wrong. Have your own lawyer review before you sign, file or rely on anything.
+
 ```mermaid
 flowchart LR
   U["Founder / Guest"] --> CF["Cloudflare Access + WAF"]
